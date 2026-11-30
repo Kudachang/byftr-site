@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Rate Cards — FUTURE™</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="download.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><a href="/" aria-label="FUTURE™ homepage"><img src="wordmark.png" alt="FUTURE™" width="108"></a></header>
+    <h1>Rate cards</h1>
+    <ul>
+      <li><h2 id="pitch">Creative &amp; Pitch Support Rate Card</h2><button type="button" data-file="creative-pitch" aria-describedby="pitch">Download PDF <span aria-hidden="true">↓</span></button></li>
+      <li><h2 id="brand">Brand &amp; AIGC Creation Rate Card</h2><button type="button" data-file="brand-aigc" aria-describedby="brand">Download PDF <span aria-hidden="true">↓</span></button></li>
+    </ul>
+    <noscript>Enable JavaScript to unlock the PDFs in your browser.</noscript>
+    <footer><a href="mailto:future@byftr.com">future@byftr.com</a></footer>
+  </main>
+  <dialog aria-labelledby="doc-title">
+    <h2 id="doc-title"></h2>
+    <form method="dialog">
+      <label for="password">Download password</label>
+      <input id="password" type="password" required autocomplete="off" autofocus>
+      <p role="status" id="notice"></p>
+      <div class="actions"><button id="cancel" type="button">Cancel</button><button id="unlock" type="submit">Download PDF</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
