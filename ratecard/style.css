@@ -26,3 +26,18 @@ button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 36rem) {
   li { align-items: flex-start; flex-direction: column; gap: 1rem; }
 }
+
+/* Match the FUTURE Magazine masthead without changing the download controls. */
+.rate-nav { position: sticky; top: 0; z-index: 5; background: #0a0a0a; }
+.rate-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1160px; margin: auto; padding: 12px clamp(16px, 4vw, 48px); }
+.rate-brand { display: inline-flex; align-items: center; min-height: 44px; }
+.rate-brand img { display: block; width: 99px; height: auto; }
+.rate-menu { position: relative; }
+.rate-menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; }
+.rate-menu summary::-webkit-details-marker { display: none; }
+.rate-menu summary span { display: block; width: 21px; height: 2px; background: currentColor; border-radius: 1px; }
+.rate-menu nav { position: absolute; top: 52px; right: 0; min-width: 200px; background: #151515; border: 1px solid #393939; padding: 6px; }
+.rate-menu nav a { display: block; padding: 11px 12px; text-decoration: none; }
+.rate-menu nav a:hover, .rate-menu nav a:focus-visible { background: #292929; }
+.rate-nav + main { padding-top: 0; }
+html { scroll-padding-top: 72px; }
