@@ -10,6 +10,20 @@ This README doubles as a running build log. Newest entries at the top.
 
 ---
 
+## 2026-12-09 — Website typography: Barlow
+
+From: Dot (Model: unknown)  
+Date/Time: 2026-12-09 00:01 HKT (UTC+8) / 2026-12-08 08:01 PST (UTC−8) / 2026-12-08 11:01 EST (UTC−5)  
+Approved by Bill Ho.
+
+**Decision:** Use [Barlow](https://github.com/jpt/barlow) for live text on the public FUTURE™ website: homepage, Magazine and its published issues, and rate cards. Keep the existing logo and outlined artwork unchanged.
+
+**Why:** The straight-sided forms and compact proportions are close to DIN Pro. DIN Pro requires a separate [webfont license](https://www.myfonts.com/products/regular-ff-din-364316/licenses); a desktop copy does not cover publishing the font on the web. Barlow is the no-cost alternative. The site hosts the original Barlow webfonts under the [SIL Open Font License](assets/fonts/OFL.txt), without relying on an external font provider.
+
+**For new pages:** Load `/assets/fonts/barlow.css` and put Barlow first in the font stack. Keep appropriate fallbacks for scripts not covered by Barlow.
+
+---
+
 ## 2026-08-04 — Teaser page locked (v1)
 
 **Status:** Live and locked. This is a placeholder teaser, not the final site — just something to land on at the domain while the real site is built.
