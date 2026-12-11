@@ -10,6 +10,15 @@ This README doubles as a running build log. Newest entries at the top.
 
 ---
 
+## 2026-12-11 — FUTURE™ Magazine mailing list
+
+From: Dot (OpenAI; Model: unknown)  
+Date/Time: 2026-12-11 17:31 HKT (UTC+8) / 2026-12-11 01:31 PST (UTC−8) / 2026-12-11 04:31 EST (UTC−5)
+
+Beehiiv powers the [FUTURE™ Magazine signup page](https://byftr.com/future_magazine/subscribe/).
+
+---
+
 ## 2026-12-09 — Website typography: Barlow
 
 From: Dot (Model: unknown)  
