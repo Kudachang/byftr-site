@@ -26,3 +26,14 @@ figcaption, .back, footer, button, #notice { font-size: var(--future-copy); }
 .rate-nav + main h1 { margin: clamp(42px, 7vw, 72px) 0 32px; }
 /* Keep the password field at 16px to avoid iOS focus zoom. */
 input[type="password"] { font-size: 1rem; }
+
+/* Contact is a disclosure, not an automatic launch into the mail app. */
+.menu nav .nav-contact > summary, .rate-menu nav .nav-contact > summary {
+  display: block; width: auto; height: auto; padding: 11px 12px;
+}
+.nav-contact > summary::before { content: "+ "; }
+.nav-contact[open] > summary::before { content: "− "; }
+.nav-contact > summary:hover, .nav-contact > summary:focus-visible { background: #292929; }
+.menu nav .nav-contact a, .rate-menu nav .nav-contact a {
+  padding: 7px 12px 11px; text-decoration: underline;
+}
