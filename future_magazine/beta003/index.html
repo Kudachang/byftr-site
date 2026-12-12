@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://byftr.com/future_magazine/beta003/">
+<meta name="description" content="Eleven stories about creativity in unexpected places, from Unreal Engine and Outlander to art made from retired objects.">
+<title>FUTURE™ MAGAZINE — Beta 03</title>
+
+<link rel="stylesheet" href="https://byftr.com/assets/fonts/barlow.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:#f5f5f5;font:16px/1.55 "Barlow", "Noto Sans",system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:28px clamp(16px,4vw,48px) 52px}
+a{color:inherit;text-underline-offset:.24em}
+.site-nav{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.brand img{width:99px;height:auto;background:transparent}
+.menu{order:2;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:5px;position:relative}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span{display:block;width:21px;height:2px;background:currentColor;border-radius:1px}
+.menu nav{position:absolute;top:52px;right:0;min-width:200px;background:#151515;border:1px solid #393939;padding:6px}
+.menu nav a{display:block;padding:11px 12px;text-decoration:none}
+.menu nav a:hover,.menu nav a:focus-visible{background:#292929}
+h1 svg{display:block;width:min(100%,780px);height:auto}
+header{margin:48px 0 32px}
+h1{font-size:clamp(2rem,7vw,5.4rem);font-weight:800;line-height:.98;letter-spacing:-.055em;margin:0}
+h2{font-size:1.15rem;margin:20px 0 5px}
+header p{color:#c9c9c9;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+figure{margin:0}
+img{width:100%;height:auto;display:block;background:#252525}
+figcaption{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #393939;font-size:.88rem}
+figcaption span{color:#ccc}
+@media(max-width:620px){.grid{grid-template-columns:1fr;gap:22px}header{margin-top:38px}}
+.story-copy{padding:12px 0 5px;max-width:65ch}.story-copy p{margin:0 0 10px}.story-copy p:first-child{font-weight:500}</style><link rel="stylesheet" href="https://byftr.com/assets/fonts/future-type.css"><style>
+.cover{aspect-ratio:4/5;position:relative;overflow:hidden;isolation:isolate;background:#202020;container-type:inline-size;color:white}
+.cover .plate{inset:0;position:absolute;display:block;width:100%;height:100%;object-fit:cover}
+.cover.keep-frame .plate{object-fit:contain;object-position:center 63%;background:none;height:76%;top:14%;bottom:auto}
+.cover::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,#000a 0,#0008 15%,transparent 43%,transparent 80%,#0006 100%)}
+.cover.keep-frame::after{background:linear-gradient(180deg,#0009 0,transparent 25%,transparent 78%,#0009 100%)}
+.cover h3{z-index:2;position:absolute;top:9.6%;left:5%;right:5%;margin:0;font-family:"DIN Pro",DINPro,Barlow,Arial,sans-serif;font-weight:700;font-size:clamp(24px,8.7cqw,60px);line-height:.94;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;text-align:left}
+.cover .counter{z-index:2;position:absolute;right:5%;top:3.8%;font:700 clamp(11px,2.25cqw,17px)/1 "DIN Pro",DINPro,Barlow,Arial,sans-serif}
+.cover .mark{z-index:2;position:absolute;left:5%;bottom:4%;width:17%;height:auto;background:transparent}
+.issue-proof .story-copy p+ p{font-weight:400}.issue-proof .story-copy strong{font-weight:600}
+.issue-proof figure{min-width:0}.issue-proof .credit{color:#aaa}
+</style><style>
+@font-face{font-family:"FUTURE DIN";src:local("DINPro-Regular"),local("DIN Pro Regular"),local("DINPro");font-weight:400;font-display:swap}
+@font-face{font-family:"FUTURE DIN";src:local("DINPro-Bold"),local("DIN Pro Bold");font-weight:700;font-display:swap}
+.issue-proof,.issue-proof *,.site-nav,header,footer{font-family:"FUTURE DIN","DIN Pro",DINPro,Barlow,Arial,sans-serif!important}
+.cover,.cover.keep-frame{background:var(--paper,#0a0a0a);color:var(--type,#fff);aspect-ratio:4/5}
+.cover .plate,.cover.keep-frame .plate{inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);background:transparent}
+.cover h3{top:9.6%;left:5%;right:5%;font-size:clamp(23px,8.3cqw,57px);line-height:.94}
+.cover .counter{font-size:clamp(11px,2.25cqw,16px)}
+.cover .mark.black{width:12%;max-height:12%;object-fit:contain;object-position:left bottom}
+.cover .cover-bg{position:absolute;inset:0;z-index:-1;background:var(--paper);pointer-events:none}
+.cover.unreal{--paper:linear-gradient(108deg,#360338,#180419 59%,#060506 100%)}
+.cover.unreal .plate{inset:50% auto auto 50%;width:83%;height:auto;transform:translate(-50%,-50%);object-fit:contain;mask-image:radial-gradient(ellipse 67% 69% at 50% 50%,#000 53%,transparent 100%)}
+.cover.unreal::after{background:none}
+.cover .quiet-title{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cover.slide{--paper:#eef0f0;--type:#111}
+.cover.slide::after,.cover.outlander::after,.cover.spotify::after,.cover.light::after{display:none}
+.cover.slide .plate{inset:36% 0 auto 0;height:auto;object-fit:contain}
+.cover.rubin{--focus:38% 50%}
+.cover.rubin::after{background:linear-gradient(180deg,#000b 0%,#0005 24%,transparent 43%,transparent 77%,#0009 100%)}
+.cover.outlander{--paper:#000}
+.cover.outlander .plate{inset:23% auto auto 50%;width:74%;height:auto;transform:translateX(-50%);object-fit:contain}
+.cover.spotify{--paper:radial-gradient(ellipse at 0% 100%,#983d34 0%,#52252c 9%,#273319 25%,#181717 48%,#181717 100%)}
+.cover.spotify .plate{inset:29% auto auto 55%;width:62%;height:auto;transform:translateX(-50%);object-fit:contain;mask-image:radial-gradient(ellipse 88% 90%,#000 57%,transparent 100%)}
+.cover.spotify h3{max-width:86%;font-size:clamp(21px,7.65cqw,52px)}
+.cover.lego{--focus:54% 50%}
+.cover.lego::after{background:linear-gradient(180deg,#000b 0,#0008 15%,transparent 44%,transparent 78%,#0008 100%)}
+.cover.light{--paper:#fff;--type:#101010}
+.cover.turntable{--paper:#f5f5f5}
+.cover.turntable .plate{inset:50% auto auto 50%;width:85%;height:auto;transform:translate(-50%,-50%);object-fit:contain}
+.cover.porsche .plate{inset:26% 0 auto 0;width:100%;height:56%;object-fit:cover;object-position:center;background:white}
+.cover.sans{--paper:#fbfbfb}
+.cover.sans .plate{inset:35% 0 auto 0;height:auto;object-fit:contain}
+.cover.handa{--focus:50% 50%}
+.cover.handa h3{font-size:clamp(22px,7.9cqw,56px)}
+</style><style>
+
+.cover.lego{--type:#101010}
+.cover.lego::after{display:none}
+.cover.spotify{--paper:linear-gradient(180deg,#232121 0%,#1b1919 40%,#171616 100%)}
+.cover.spotify .plate{inset:18% auto auto 50%;width:70%;height:auto;transform:translateX(-50%);object-fit:contain;clip-path:inset(16% 0 0 0);mask-image:none}
+.cover.turntable .plate{width:59.5%}
+.cover.sans{--paper:#fff}
+.cover.sans .plate{inset:50% auto auto 50%;width:92%;height:auto;transform:translate(-50%,-50%);object-fit:contain;filter:contrast(1.10) brightness(1.04)}
+</style><style>
+.cover.slide-portrait{--focus:54% 50%;--type:#fff}
+.cover.slide-portrait::after{background:linear-gradient(180deg,#000a 0%,#0004 17%,transparent 37%,transparent 79%,#0007 100%)}
+.cover.slide-portrait h3{max-width:91%;font-size:clamp(22px,7.8cqw,55px)}
+</style><style>
+.cover.unreal .unreal-headline{font-size:clamp(21px,7.4cqw,53px);max-width:89%;line-height:.94;text-transform:uppercase}
+.cover.rubin .rubin-headline{font-size:clamp(13px,5.1cqw,33px);text-transform:none;left:5%;right:auto;max-width:38%;line-height:1.03;text-align:left;white-space:nowrap}
+.cover.rubin .rubin-headline span{display:block}
+.cover.rubin .rubin-headline .on{font-size:.8em}
+.cover.outlander .plate{width:59.2%}
+.cover.turntable .plate{inset:54% auto auto 50%}
+</style><style>
+.cover.unreal .source-bleed,.cover.slide-portrait .source-bleed{inset:0;width:100%;height:100%;transform:none;mask-image:none;display:block}
+.cover.unreal{--paper:#100310}
+.cover.rubin::after{display:none}
+.cover.rubin .rubin-headline span{font-size:1em;text-transform:uppercase}
+.cover.rubin .rubin-headline{color:#fff;text-shadow:0 1px 4px #0009}
+</style><style>
+
+.cover.rubin .rubin-headline{font-size:clamp(23px,8.3cqw,57px);line-height:.94;left:4%;right:auto;max-width:none}
+.cover.rubin .rubin-headline span,.cover.rubin .rubin-headline .on{font-size:inherit;line-height:inherit}
+.cover.rubin .rubin-headline{top:9.6%}
+.issue-proof figcaption a::after{content:"";display:inline-block;width:.68em;height:.68em;margin-left:.36em;vertical-align:.035em;background:currentColor;mask:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M3.5 3H9v5.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+</style><style>
+
+.issue-proof .cover{--title-x:5%;--title-y:9.62962963%;--logo-x:5%;--logo-bottom:4%;--logo-width:17.03703704%;--counter-y:3.77777778%;--counter-right:5%;--title-size:clamp(23px,8.3cqw,57px)}
+.issue-proof .cover h3{position:absolute!important;top:var(--title-y)!important;left:var(--title-x)!important;right:5%!important;max-width:none!important;margin:0!important;font-size:var(--title-size)!important;line-height:.94!important;font-weight:700!important;text-align:left!important}
+.issue-proof .cover .rubin-headline,.issue-proof .cover .rubin-headline span{font-size:var(--title-size)!important;line-height:.94!important;text-shadow:none!important}
+.issue-proof .cover .counter{position:absolute;top:var(--counter-y);right:var(--counter-right);margin:0;font-variant-numeric:tabular-nums}
+.issue-proof .cover .mark,.issue-proof .cover .mark.black{position:absolute;left:var(--logo-x);bottom:var(--logo-bottom);width:var(--logo-width);height:auto;max-height:none;object-fit:contain;object-position:left bottom;margin:0}
+.issue-proof .cover .mark.black{filter:brightness(0)}
+</style></head><body><main>
+<div class="site-nav">
+<details class="menu">
+<summary aria-label="Open site navigation"><span></span><span></span><span></span></summary>
+<nav aria-label="Main"><a href="https://byftr.com/" aria-label="FUTURE home">FUTURE<sup aria-hidden="true">™</sup></a><a href="https://byftr.com/future_magazine/">FUTURE MAGAZINE</a><a href="mailto:future@byftr.com">Contact</a></nav>
+</details>
+<a class="brand" href="https://byftr.com/"><img src="images/bd5ddd815e030955.png" alt="FUTURE™ home"></a>
+</div>
+<header><h1 aria-label="FUTURE™ MAGAZINE"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160.0 89.0" fill="#f5f5f5"><path d="M57.28 16.60L57.28 1.72L1.00 1.72L1.00 87.16L17.68 87.16L17.68 52.48L51.40 52.48L51.40 37.60L17.68 37.60L17.68 16.60ZM133.36 57.88L133.36 1.72L116.80 1.72L116.80 57.28C116.80 67.12 110.92 73.00 101.92 73.00C92.92 73.00 87.16 67.12 87.16 57.28L87.16 1.72L70.48 1.72L70.48 57.88C70.48 76.00 84.40 87.88 101.92 87.88C119.44 87.88 133.36 76.00 133.36 57.88ZM206.92 16.60L206.92 1.72L145.60 1.72L145.60 16.60L167.92 16.60L167.92 87.16L184.60 87.16L184.60 16.60ZM282.04 57.88L282.04 1.72L265.48 1.72L265.48 57.28C265.48 67.12 259.60 73.00 250.60 73.00C241.60 73.00 235.84 67.12 235.84 57.28L235.84 1.72L219.16 1.72L219.16 57.88C219.16 76.00 233.08 87.88 250.60 87.88C268.12 87.88 282.04 76.00 282.04 57.88ZM365.32 87.16L346.24 50.32C354.52 47.32 361.84 39.88 361.84 27.88C361.84 13.60 351.52 1.72 334.12 1.72L300.64 1.72L300.64 87.16L317.32 87.16L317.32 53.08L329.32 53.08L346.00 87.16ZM345.16 27.88C345.16 34.48 340.36 39.16 333.04 39.16L317.32 39.16L317.32 16.60L333.04 16.60C340.36 16.60 345.16 21.28 345.16 27.88ZM435.40 87.16L435.40 72.28L395.80 72.28L395.80 51.52L429.52 51.52L429.52 36.64L395.80 36.64L395.80 16.60L435.40 16.60L435.40 1.72L379.12 1.72L379.12 87.16ZM544.96 52.96L544.96 1.72L533.56 1.72L518.92 29.08L504.28 1.72L492.88 1.72L492.88 52.96L504.28 52.96L504.28 22.72L513.88 41.56L523.96 41.56L533.56 22.72L533.56 52.96ZM484.96 11.92L484.96 1.72L447.16 1.72L447.16 11.92L460.36 11.92L460.36 52.96L471.76 52.96L471.76 11.92ZM667.84 87.16L667.84 1.72L651.40 1.72L629.20 47.92L606.88 1.72L590.44 1.72L590.44 87.16L607.12 87.16L607.12 37.36L623.56 69.76L634.84 69.76L651.16 37.36L651.16 87.16ZM753.76 87.16L722.56 1.72L709.48 1.72L678.40 87.16L695.80 87.16L700.96 72.04L731.32 72.04L736.36 87.16ZM726.88 58.00L705.64 58.00L716.44 26.92ZM823.96 52.12L823.96 39.64L791.68 39.64L791.68 53.56L807.40 53.56L807.40 56.80C807.40 61.48 806.08 65.32 803.56 68.20C800.56 71.44 796.60 73.00 791.68 73.00C787.12 73.00 783.52 71.56 781.00 68.56C777.64 64.60 776.92 61.24 776.92 44.44C776.92 27.52 777.88 24.40 781.00 20.44C783.64 17.44 787.24 15.88 791.68 15.88C799.96 15.88 805.00 20.08 807.04 28.36L823.84 28.36C821.56 13.48 811.12 1.00 791.68 1.00C782.56 1.00 774.88 4.12 768.64 10.36C764.92 14.08 762.64 18.28 761.68 23.20C760.72 28.00 760.24 35.08 760.24 44.44C760.24 53.80 760.72 60.88 761.68 65.68C762.64 70.48 764.92 74.80 768.64 78.52C774.88 84.76 782.56 87.88 791.68 87.88C801.28 87.88 809.20 84.88 815.80 78.16C821.68 71.92 823.96 64.60 823.96 52.12ZM904.36 87.16L873.16 1.72L860.08 1.72L829.00 87.16L846.40 87.16L851.56 72.04L881.92 72.04L886.96 87.16ZM877.48 58.00L856.24 58.00L867.04 26.92ZM965.92 87.16L965.92 72.28L929.32 72.28L965.92 14.92L965.92 1.72L911.32 1.72L911.32 16.60L946.24 16.60L909.76 73.72L909.76 87.16ZM997.36 87.16L997.36 1.72L980.68 1.72L980.68 87.16ZM1082.68 87.16L1082.68 1.72L1066.00 1.72L1066.00 54.04L1032.16 1.72L1017.28 1.72L1017.28 87.16L1033.96 87.16L1033.96 34.72L1067.80 87.16ZM1158.88 87.16L1158.88 72.28L1119.28 72.28L1119.28 51.52L1153.00 51.52L1153.00 36.64L1119.28 36.64L1119.28 16.60L1158.88 16.60L1158.88 1.72L1102.60 1.72L1102.60 87.16Z"/></svg></h1><h2 id="beta-03">Beta 03</h2><p>11 stories about creativity in unexpected places.</p></header>
+<section class="grid issue-proof" aria-labelledby="beta-03">
+<figure id="story-01"><div class="cover unreal"><span class="cover-bg" aria-hidden="true"></span><img class="plate source-bleed" src="images/d4b69370b3a7e2c6.jpg" alt="Unreal Engine 5.9 original release artwork, with its own color field extended to the full cover" loading="eager"><span class="counter">1 / 11</span><h3 class="unreal-headline">AI inside<br>Unreal Engine</h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Unreal Engine 5.9 expands support for AI agents that can work inside the editor, helping with scene objects, materials and camera sequences. The connection is still experimental and needs setup.</p><p>I cannot wait to explore this, because putting AI agents directly in Unreal Engine means I can vibe-code high-quality games without knowing all the technical stuff. As a casual gamer who grew up loving titles like Command &amp; Conquer, this lets me act as the creative director—using my taste, vision, and judgment to build and test AI-powered experiences.</p></div><figcaption><a title="Cover: Epic Games" href="https://www.unrealengine.com/news/unreal-engine-5-9-is-now-available" target="_blank" rel="noopener noreferrer">Source</a><a href="https://www.youtube.com/watch?v=x2YWe9HJlOw" target="_blank" rel="noopener noreferrer">Watch Epic’s demo</a></figcaption></figure>
+<figure id="story-02"><div class="cover slide-portrait"><span class="cover-bg" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" class="plate source-bleed" viewBox="0 0 877 1096" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original paper boat slide at sunset, cropped to portrait, with the slide text removed">
+<defs>
+<linearGradient id="boat-feather-x"><stop stop-color="white" stop-opacity="0"/><stop offset=".07" stop-color="white"/><stop offset=".91" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<linearGradient id="boat-feather-y" x2="0%" y2="100%"><stop stop-color="white" stop-opacity="0"/><stop offset=".24" stop-color="white"/><stop offset=".77" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="boat-y-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="877" height="1096"><rect x="25" y="377" width="387" height="157" fill="url(#boat-feather-y)"/></mask>
+<mask id="boat-letter-patch" maskUnits="userSpaceOnUse" x="0" y="0" width="877" height="1096"><rect x="25" y="377" width="387" height="157" fill="url(#boat-feather-x)" mask="url(#boat-y-mask)"/></mask>
+</defs>
+<image x="0" y="-394" width="877" height="2048" href="images/d4d9f1377cc75edf.png" preserveAspectRatio="none"/>
+<image x="0" y="-18" width="877" height="1096" href="images/83df2561f79bddaf.png" preserveAspectRatio="none" mask="url(#boat-letter-patch)"/>
+</svg><span class="counter">2 / 11</span><h3>THE LAST BORING SLIDE</h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Created via a simple prompt to Claude, The Last Boring Slide is an interactive web deck that dynamically redesigns itself during the presentation.</p><p>I think this is incredibly powerful: the creator gave Claude a simple prompt and it built a stunning interactive presentation that a human couldn&#x27;t do in a week. It shows how powerful AI is, but it also makes us question how much control we should hand over versus how much we should keep. The work itself is scary good.</p></div><figcaption><a title="Cover: Nikita (@fluxxrider); cropped and retouched" href="https://claude.ai/artifact/Cy2d8Vn63CnzCtonA1LSah" target="_blank" rel="noopener noreferrer">Source</a><a href="https://x.com/fluxxrider/status/2125701190872915996" target="_blank" rel="noopener noreferrer">Creator’s prompt</a></figcaption></figure>
+<figure id="story-03"><div class="cover rubin"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/2e632624d4b492fa.jpg" alt="Rick Rubin in red glasses holding a metal cup across the interview table" loading="lazy"><span class="counter">3 / 11</span><h3 class="rubin-headline"><span>RICK</span><span>RUBIN</span><span class="on">ON</span><span>CREATIVITY</span></h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>In a September episode of The Diary of a CEO, Rick Rubin discusses taste, artistic intuition, and knowing when a project is complete.</p><p>Love that he touches on so many aspects of creativity and stays open-minded, understanding that the world is impermanent and that we should be open to possibilities and participate selectively as things evolve. I really suggest everyone watch the video or listen to the podcast.</p></div><figcaption><a title="Cover: Rick Rubin portrait via Gav Sidhu’s interview post" href="https://www.youtube.com/watch?v=a_GiFiHXJ6g" target="_blank" rel="noopener noreferrer">Watch on YouTube</a><a href="https://open.spotify.com/episode/4ZamWcbA5CqiD0xebGhrOG" target="_blank" rel="noopener noreferrer">Listen on Spotify</a></figcaption></figure>
+<figure id="story-04"><div class="cover outlander"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/9c7c2c1a2c9b9771.jpg" alt="Outlander’s three Icons covers, led by Willem Dafoe" loading="lazy"><span class="counter">4 / 11</span><h3>PRINT YOU WANT TO TOUCH</h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Outlander’s Icons issue redefines print with tactile elements like scratch-and-sniff, heat-reactive ink, a foldout, and surprise holographic covers in sealed editions.</p><p>This really stood out to me, and I need to order the magazine. People keep saying print is dead, but it’s about creating content in a physical format you love to flip through. Reading a physical magazine like Monocle with a coffee gives you that sophisticated feeling, while Outlander is super playful with scratch-and-reveals and interactive cutouts. In an era of AI and digital everything, anything handcrafted and physical actually carries a much higher sentimental value.</p></div><figcaption><a title="Cover: Outlander Magazine" href="https://outlandermag.com/products/outlander-magazine-issue-02-cover-3" target="_blank" rel="noopener noreferrer">Source</a><a href="https://magculture.com/collections/a-z/products/outlander-2" target="_blank" rel="noopener noreferrer">See the print issue</a></figcaption></figure>
+<figure id="story-05"><div class="cover spotify"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/25e9609c72f612bb.jpg" alt="Blue-grills shoot on a Spotify production monitor" loading="lazy"><span class="counter">5 / 11</span><h3>THE HANDS BEHIND WRAPPED</h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Spotify’s 2026 Wrapped teaser highlighted behind-the-scenes craft, with physical props such as a melon carved with the Spotify logo.</p><p>I completely understand why platforms are pushing back against 100% AI-generated content because people are abusing the &quot;click of a button&quot; approach to make generic AI slop. AI is a great tool to enhance productivity, but creating a great product requires human vision, taste, and production effort. As an AIGC music creator myself, I spend days writing, prompt-testing on Suno, and refining concepts—using AI as a tool while maintaining full creative control. People abusing low-effort AI creation are killing its true potential and causing people to hate AI.</p></div><figcaption><a title="Cover: Spotify" href="https://x.com/ThisIsSpotify/status/2127946710462914722" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure id="story-06"><div class="cover lego"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/030e67c8f298ed55.jpg" alt="Artist’s rooftop rendering of Derrick Adams’s black LEGO unicorn in a pool of blue bricks" loading="lazy"><span class="counter">6 / 11</span><h3>LEGO LARGER THAN LIFE</h3><img class="mark black" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Derrick Adams transformed his Floaters paintings into a collaborative nine-foot LEGO installation in Miami, inviting adults to build together with a nostalgic childhood toy.</p><p>Yeah, this is just playful and interesting for me. Lego&#x27;s strategy really paid off when they cut down unnecessary products to refocus on their core and rebuild from a kids&#x27; toy into a brand with cultural relevance for all ages. Whether through artwork, artist collaborations, or movie IPs, old brands finding relevancy in contemporary times—like Lego—is a really good example of a business strategy that works.</p></div><figcaption><a title="Cover: Derrick Adams, artist’s visualization via Artsy" href="https://gagosian.com/news/2026/11/24/the-art-of-building-derrick-adams-and-lego-installation-miami/" target="_blank" rel="noopener noreferrer">Source</a><a href="https://design-milk.com/lego-derrick-adams-miami-art-week/" target="_blank" rel="noopener noreferrer">Finished work and photos</a></figcaption></figure>
+<figure id="story-07"><div class="cover turntable light"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/8dcc8a4991289333.jpg" alt="Top-down view of the orange turntable" loading="lazy"><span class="counter">7 / 11</span><h3>VIRGIL’S ORANGE TURNTABLE</h3><img class="mark black" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>McIntosh and the Virgil Abloh Archive realized Abloh’s 2020 Traffic Orange turntable design, featuring the MT5&#x27;s signature green platter, for an exhibition at The Shed.</p><p>Virgil Abloh&#x27;s spirit lives on, and his soul still lingers in the market. This object is so him—the color, the design, and the thinking behind it. It&#x27;s that 3% rule of change where he recolors everything and uses different materials on a classic turntable, and it&#x27;s just beautiful.</p></div><figcaption><a title="Cover: McIntosh via Gear Patrol" href="https://virgilablohfoundation.com/the-codes" target="_blank" rel="noopener noreferrer">Source</a><a href="https://www.gearpatrol.com/audio/mcintosh-virgil-abloh-mt5-turntable/" target="_blank" rel="noopener noreferrer">Turntable photos and details</a></figcaption></figure>
+<figure id="story-08"><div class="cover porsche light"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/59a66eab55b6ca32.jpg" alt="Felipe Pantone’s Chromadynamica 167 on a white studio background" loading="lazy"><span class="counter">8 / 11</span><h3>A PORSCHE HOOD BECOMES ART</h3><img class="mark black" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Felipe Pantone transformed a salvaged Porsche hood into Chromadynamica 167, distorting vivid color bands and black-and-white stripes over curved metal.</p><p>This is great, as I really like Felipe Pantone&#x27;s cool, contemporary, and abstract work. Painting a salvaged Porsche hood in his signature stylelooks stunning. Upcycling retired car parts and discarded objects into works of art brings life back to them, and that&#x27;s beautiful.</p></div><figcaption><a title="Cover: FP Studio / Felipe Pantone" href="https://felipepantone.com/now" target="_blank" rel="noopener noreferrer">Source</a><a href="https://www.artsy.net/artwork/felipe-pantone-chromadynamica-167" target="_blank" rel="noopener noreferrer">Artwork and materials</a></figcaption></figure>
+<figure id="story-09"><div class="cover paper"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/c5f71eecd9527d01.jpg" alt="Junior Fritz Jacquet’s paper installation at the Villa Médicis" loading="lazy"><span class="counter">9 / 11</span><h3>A CAVE MADE OF PAPER</h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Junior Fritz Jacquet upcycled discarded industrial paper into an immersive cave of giant flowers and floating jellyfish at the Villa Médicis.</p><p>I love upcycling waste into something completely different. He crumpled found industrial paper to build an entire space transformed into nature, which is ironic in itself. I love the thinking behind this.</p></div><figcaption><a title="Cover: Sortiraparis" href="https://www.sortiraparis.com/en/what-to-visit-in-paris/exhibit-museum/articles/359296-free-exhibition-at-the-villa-medici-discover-paper-turned-upside-down-by-junior-fritz-jacquet" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure id="story-10"><div class="cover sans light"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/d443c98e53f0c4fd.jpg" alt="Sans AI campaign visual showing scrambled text" loading="lazy"><span class="counter">10 / 11</span><h3>THE FONT AI CAN’T READ?</h3><img class="mark black" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Sans AI looks clear on screen but scrambles into garbled text when copied, sparking conversation around copyright and AI training data. It scrambles copied text, but software can still read it from a screenshot. It doesn’t support screen readers.</p><p>This feels fresh, different, and very relatable today. Amid the anti-AI sentiment, a piece like this is great PR to spark necessary conversations about copyright, protecting creative work, and how AI affects our materials.</p></div><figcaption><a title="Cover: RMIT / TBWA via Campaign Brief" href="https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai" target="_blank" rel="noopener noreferrer">Source</a><a href="https://campaignbrief.com/tbwaaustralia-launches-sans-ai-font-with-rmit-and-the-australian-writers-guild-to-protect-human-creativity-from-ai-crawlers/" target="_blank" rel="noopener noreferrer">Launch coverage and demo</a></figcaption></figure>
+<figure id="story-11"><div class="cover handa"><span class="cover-bg" aria-hidden="true"></span><img class="plate" src="images/f0a2eca184cdab80.jpg" alt="Central crop of the artist’s abstract map visualization" loading="lazy"><span class="counter">11 / 11</span><h3>FAKE DATA VS. THE DATA MARKET</h3><img class="mark" src="images/bd5ddd815e030955.png" alt="FUTURE™"></div><div class="story-copy"><p>Artist Sogen Handa is developing an artwork around 600 million fictional AI-generated records. The work asks whether buyers would still pay for stolen data if they couldn’t tell real records from invented ones.</p><p>This is a brilliant, award-worthy concept that uses technology to challenge how big companies exploit personal data for profit. The idea of flooding the internet with 600 million fake AI profiles is like digital street art—a rebellious, sarcastic satire using technology to take the piss out of the system and force people to rethink privacy.</p></div><figcaption><a title="Cover: Sogen Handa; cropped artwork detail" href="https://x.com/sogen_handa/status/2126672209993408689/photo/4" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure></section><footer style="margin-top:40px"><a href="https://byftr.com/future_magazine/">← Back to FUTURE MAGAZINE</a></footer></main></body></html>
