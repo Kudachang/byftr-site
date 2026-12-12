@@ -106,9 +106,30 @@
     font-size: 0.7rem;
     letter-spacing: 0.02em;
   }
+  .home-menu {position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));text-align:right}
+  .home-menu summary {display:grid;place-items:center;margin-left:auto;width:44px;height:44px;list-style:none;cursor:pointer;color:#fff}
+  .home-menu summary::-webkit-details-marker {display:none}
+  .home-menu summary::marker {content:""}
+  .home-menu summary svg {filter:drop-shadow(0 1px 2px #000)}
+  .home-menu nav {display:grid;gap:2px;min-width:182px;padding:8px;text-align:left;background:#0a0a0a;border:1px solid #555}
+  .home-menu nav a {display:flex;align-items:center;min-height:44px;padding:0 10px;border:0}
+  .home-menu nav a:hover {background:#222}
+  .home-menu :focus-visible {outline:2px solid #fff;outline-offset:-2px}
 </style>
 </head>
 <body>
+  <details class="home-menu">
+    <summary aria-label="Navigation menu">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </summary>
+    <nav aria-label="Main navigation">
+      <a href="/future_magazine/">FUTURE™ MAGAZINE</a>
+      <a href="https://about.me/Bill_Future" target="_blank" rel="noopener noreferrer">About Bill</a>
+      <a href="/ratecard/">Rate cards</a>
+    </nav>
+  </details>
   <video class="bg" autoplay muted loop playsinline>
     <source src="bg-video.mp4" type="video/mp4">
   </video>
@@ -121,8 +142,23 @@
     <div class="links">
       <a href="mailto:future@byftr.com">future@byftr.com</a>
       <a href="https://about.me/Bill_Future" target="_blank" rel="noopener">about.me/Bill_Future</a>
+      <a href="/future_magazine/">FUTURE™ MAGAZINE</a>
     </div>
     <footer><a class="rates" href="/ratecard/">RATE CARDS</a> &nbsp;·&nbsp; &copy; 2026 FUTURE</footer>
   </div>
+<script>
+  (() => {
+    const menu = document.querySelector('.home-menu');
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
