@@ -1,0 +1,28 @@
+/* FUTURE™ web typography: restrained scale, with the homepage as reference. */
+:root {
+  --future-copy: .75rem;
+  --future-section: .875rem;
+  --future-display: clamp(1.5rem, 3.4vw, 2.25rem);
+}
+body {
+  font: 400 var(--future-copy)/1.65 "Barlow", "Noto Sans", system-ui, sans-serif;
+}
+h1 {
+  font-size: var(--future-display);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+}
+h2 {
+  font-size: var(--future-section);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+figcaption, .back, footer, button, #notice { font-size: var(--future-copy); }
+.site-nav + header { margin-block: clamp(42px, 7vw, 72px) 36px; }
+.site-nav + header h1 svg { width: min(100%, 480px); }
+.site-nav + header p { max-width: 65ch; }
+.rate-nav + main h1 { margin: clamp(42px, 7vw, 72px) 0 32px; }
+/* Keep the password field at 16px to avoid iOS focus zoom. */
+input[type="password"] { font-size: 1rem; }
