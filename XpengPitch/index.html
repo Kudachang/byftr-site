@@ -4,7 +4,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.52 'Noto Sans',system-ui,'PingFang SC',sans-serif}
 h1,h2,p,figure,ul{margin:0}a{color:inherit;text-underline-offset:3px}button,input,textarea{font:inherit;color:inherit}button{min-height:44px;padding:8px 13px;border:1px solid var(--fg);background:white;cursor:pointer}button:disabled{opacity:.55}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #222;outline-offset:3px}
 input,textarea{width:100%;min-width:0;display:block;margin-top:6px;padding:8px;border:1px solid #777;background:white;border-radius:0}textarea{resize:vertical}[hidden]{display:none!important}
-#gate{max-width:460px;margin:12vh auto 0;padding:20px}#gate form{margin-top:20px}#gate button{margin-top:10px}#unlock-status{margin-top:8px;min-height:1.4em}
+#gate{max-width:460px;margin:12vh auto 0;padding:20px}#gate form{margin-top:20px}#gate button{margin-top:10px}.remember{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;width:fit-content}.remember input{display:inline-block;width:18px;height:18px;margin:0}#unlock-status{margin-top:8px;min-height:1.4em}
 #board{max-width:1024px;margin:auto;padding:0 clamp(18px,4vw,44px)}.hero{padding-top:24px}.tag{border-top:3px solid;padding-top:8px;color:var(--muted);font-size:11px;letter-spacing:.09em;display:flex;justify-content:space-between;gap:14px}.hero h1,#gate h1{font-size:clamp(33px,7vw,66px);line-height:1.05;letter-spacing:-.055em;margin:17px 0 19px}#gate h1{margin-top:12px}
 nav{position:sticky;top:0;background:#fff;z-index:3;display:flex;flex-wrap:wrap;gap:0 18px;border-block:1px solid var(--line)}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13px;font-weight:700}nav a:hover{text-decoration:underline}
 section{padding:23px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(21px,4vw,34px);line-height:1.12;letter-spacing:-.035em;margin-bottom:10px}ul{padding-left:20px}li{padding:3px 0;max-width:67ch}.links{display:flex;flex-wrap:wrap;gap:1px 18px;margin-top:7px;font-size:13px}.links a{display:inline-flex;align-items:center;min-height:38px}
@@ -130,36 +130,84 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:16p
  THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 
 --></head><body>
-<main id="gate"><p class="tag gate-meta">FUTURE™ / PRIVATE</p><h1>XpengPitch.</h1><p>Enter your access code.</p><form id="unlock"><label>Access code<input type="password" name="code" required spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="unlock-status"></label><button type="submit">Open board</button><p id="unlock-status" role="status"></p></form><noscript>JavaScript is required to unlock the board.</noscript></main>
+<main id="gate"><p class="tag gate-meta">FUTURE™ / PRIVATE</p><h1>XpengPitch.</h1><p>Enter your access code.</p><form id="unlock"><label>Access code<input type="password" name="code" required spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-describedby="unlock-status"></label><label class="remember"><input type="checkbox" name="remember" checked> Remember this browser</label><button type="submit">Open board</button><p id="unlock-status" role="status"></p></form><noscript>JavaScript is required to unlock the board.</noscript></main>
 <main id="board" hidden></main>
 <script>
 'use strict';
 const blob={"s":"6gh4ZvXIoFQGH1UONcyFjg==","i":"/df1IhHv6nxXhvDH","d":"iQC0uN3MaK2yJKJtJcztaqIqiH1rMCp8TIdrev3+W4D5A7FxxPP/ZamBjGyVSYMjYjsUZ0s1KIU/4BhiQnCkKKEdrW/VVi6wtvsJbTRcbSnNouk836TSNY4tEwywzftGqzKXKyZOTV3fEZNzcczz/nfIQriUpkEzBxI87F0K0ovrrCrvHhte2VgvgwRc8qpuXSc1HVXKZRQgRZn5EW7htg1shHonlXegDvRUw4mSNrIC8ea/N81VJewp+0UBYmMt8sYOR726TcykoJwBnA2x9V1toMUxNS7GBxmQB4qm8vXp/1NzA+7lgCMrjMMTUfrz73w5KK5mB/N8lLsl8TY9RNRoPstpJvswZuq4b9fg6QTaY5Qt1NK5zMDAE3ljg3VBIjlMwpul+THUrUTcNOY427gMfhOMzV7aYL8iEEgI7WhgYha1u1mTrCvSNZyqWhkYOUQ+J/X0wrSBkw6wQm8nzj5RvWV3ysIEv/lH2dsTV0QrhIu3NJJxL82e6AFyVClpMEV9gohFfnSyUKSjfD2p6GsQHO6GzQk83eMXZ4U3XQH2UNNp5Mx8T6jZRYjYh+9geK6wp6URfidXgNXg8dQYqbtr1jEd7Y/FSAoVsh8SHjnvdZr/BVj69bjxEcae+sXG8GaNlQXTheR7iIZF8msZBObfrztep1YD8P7Ryr+4WFOo4ku215S0ba/ZBzTHku3QL84310g2Y9RXSYRaD8Wifj/F2jh/YpxQyCVBxbQtitYdt0qVzdJMAAfn2nVTRmCzXat/BYYD5zmY5U8T933lruWwonmUMPRuesm5UlGDO0rp90u7rvvwGrHI3HMGs4V+DijsyhV6WS6e+sJATVMVnA3IUHYqyj6zIulCRJGvEi5itqFiSoOil5DW5ZI7HndezvhfACruk2F7RiLxEhNnWg1pEWaahMliDTz8z+jf4U3oSb+wIzuUoSCkyH/fHXtDvTxVg2N8tfxUNpWBMFlTrC0a8pD6GP6micyrEqiN00WpgUbxgIEAL5Cq+fokNkLgn3zuCL5xfxZjf52R0DbWkhIMtvHSfZkoNljGd/7uDik21a05Be4f/RK9kRewQSWe33/zjBPY65B2wNkfOusVmramgERitZRu5rMv8vwnEWcbg29oI3xGOjcaP4+tptIEWR1Tu9ccIFC8zj7nE174GdD/6YJk52Rmn8BzcbDnRU7fZ+HVlZxsNYJlJVZA4is2OsN2iH+13kw9Xud3KG7roDfbOk5n0dnrw75NTzUivdCv1TuvHbjwTd0KErRXS9cyqA/ziA5jI7pkSc1mK6VvEUmeSQp/cY0DZi3GpNv1JcsfWUsz7m0HEJrVWri4exDf7zUbfDRmnnYHwJF/2fJYcg94mavDY+A0QzDpRqI0Eis9YlzDuLQaGiDliB4piS7S092wTeYu2BnmljVgW/wYvSGQKG/+hRBWMdlPOQtt2Mwx2nYaYim0WG8JVkDTBSEWPVYhxwP5V2V68TiGgdD3SI5tdN6h5A+8xfwNkVNHYq9oet9Y9VEjH5qL/kCHmY9CL0HKJBcKkNN8o7U0afjf/GzbnE+EBcTOczCRJN5GyMEGimM5sxW1G7OXqFr5+Egu/kPLwsGcQh2nGoMmv0OSMdFIamvly8+01mwGE4e3hDJHVukRrdkFVwT7VUjlurYehTWnA6tY7HAD8bKNfkmXDl9/PPZz3WQT3xOcj3VPu+ECdYNmnZeWBs1btLr2V0m2TtK0gbQqnVvL0Mf5v1gShWPOLQRLGMXhvhyqwC2wqPA6LfGMbyqNflr7igtxh6SoMpJdp8MD5xB+l13w9vleadWxwW7ryWYEw31Pn8w0GWUffuTooh8LJReIZmGtPGGsfshalkZV8oEDQ2c+SBIvTSg4Qne+gVMF1towTksoEKPJzCCGBySNDLmoezKQnDUei+xMkyPw0GLld/extALAWGYkNkYl/9XSNI6OmunVAmqzzwuGPHGHE1Fwx8l5Czm+rtYt/7FcFtW0J789uptWv9srToHvqqco+13N/rC8Uash6aPVZfNqgvH5O8YpwzaCv98D+wSKGN6i4ax5rbdJx9A4flqPTFRBUgBhrWzghdf8N8JRtKmbFJAzsn5DYDM1E2jB08voBYwSh8s33dkfuxgv9zVo/Jw2jZ1GmMy7HAbjOdVXigVrimB1tTAD9uzHg5R6M0AFN94J9N+Xc0Y29Ou+EydDyIz8zPXSqiSxBG08bZJjk0zl7Z0FkVhEYXYgh6XDdj9Udhb7keOnokTVMiTZCoIOaq8Jl4rjY8ulxPQ9EfRouTJQA5C+Vvo00KfhUGpYuWqkhmVcMamq0Ke1bhFLCuKBpUgUisCWLvjJM6UQkIbYRwCXfIi351b6wSJZuZ/WZAc8OupAuXU54SPn8OC818H5wEhs7CBjV5OPbSy4AxCv/W359YEtcdmsI9d/4bi1Km6PnLd8Nt1lqM4e4GdbL/EHRXAibzy5b5UVu2GIgZ6I7eDEim1hafbN0KIim5a9XmjZFbIwQRtAS1ND3TZ+idrCCHx/Ug5WN9vtpyC6ksLQaW+IF4Lgg7Wi6PVMK61ddM5JHg9PmsDsRi40kk9r5p8hzyruav6e7NqbelJd0rJV0/oWgCflEtvsfAK91JZ4CDI50G93mArKs22XnQNOo1bA0FRa1JDpgc2ebVNQMdMWWrmmSRwVxG5x5vD+QwBk+Xd32xt+rUE+En6OpkWjUZiUfELThc06ozqsTXKLW8o9Zg/O0hQxynhJFmoEGBrrZJovAVwytSuAOuRgEafEEnpp7wfnSnEF/MLcI+Xy/CADxLI3BTFzS8fX3MX2vaupA8GiTVw4ZtRHmNAKOvyy4BlPMALSDpim28B5M7hvwDCXOkDjH6k7unq0ogJx6fcgWMKS5Fgr6fICoott8/H2xmRGeCZOyoq7EOOONZni4PYkqWHm3G2PBYiTjKPastB4Qf0NP+SZhFuBsOF4ZPnopB5MOgZYOYITG4HzQN0Qc+YY3pCwDwBRsa3BrP7TXO5/YMA4fw4w8yyOClwxV1q1rjBdivatfoJuJbEdQ6haOa9l9G5rfQOO+YIILvHzTk2GLMcO8b8MZYZgg11emYTM6sQI6W9cHNDzJH5Q0uL31esa1G2cx236vBT0mI+eyz8lwTE9tfELMbJw5OKlcQhgj/Gy1VnlTpC069ThaZ905nWamzhfJ9xrGKcodnDB9yACnbViBuaXQw/7hI7KCCDIfgezAjk2Mb/RI8q91fmntjmY8+EGus0tzHAzsDufHm345EG8BC7m+jJUVXnUEE0A4cK4E/ZNkdFFNgzOFP4sZFgY+XkqjcQB/XEaK/Mey/ThQlewFKAY2qjTn9NahX7qkk0UptAyJSBCPbNpYJ1lYLRzP7CHcYwq0NAB/jISfaP8ar02I6ZgG+iqpyxPPkHIY9eyZMWN4TOqVCnKZp2VFhKaVTvKWOsd16RIGxytRMzCITg3HwN8k/rNhcrJMhvB3El3vgNJHgRI2sBbPEGQ/1QuDpA2eK1iVQYd0O9jhf2rvS2raRJQtE349Vz6JrbDKvWIl72fQMuJfMyb9+rOse2y898PvYHCiM9QuWi/LPy8d4xvG9QjcaBudYhqLDM49p81UrM40qYDCILB+hjiqRZY8FXOhK3dkpaJV+pKnw3KWWFfqeNQKXrF6j2/eCIIlvSOEZCd1Cx4Zn//gD5mJ7F46nI602hhl3M/aBV/3NZ0677EZnD338rc5CVU5vhbP3mnMdulKMZ3upCO0m/XkAZuE5Niysrjr0vLGIZOX5g2rEwNJQvuVRiGw1JON2NtWXrMKOnSl0RfHcg5NStunb7bb1K+YrPOX+JZGJoevl5Zq3xjuoLS9fqPxRY/Wmo6vWtU4ToZD9MqYMOwyS9JSBoD6H88ZW89kKuvHYqk5nh4v3Eww9jmX+zixJd4bUFfiy0B3dW8aheHJCGC13v+bf1zDrXcSk9fw5tSDHDqFXxh3NbgCCtBtexybVsHMKtJDjqy4etHW1wiM1NOeGoYgv2LmNu68oQQ4gQVGauc1MkasbJ/XCK8gJF85L8xISmhAN969mEKDQTey8/JjxY+xTSlybxaJkuD/5bbxsMUy0MF+uEIrhucAyoMOMnxhN0jM4V2Tm9b3k+WIE/MZpV4pOf9efog/Cp+MoOGWzs+N0hBNoZTaqV3+CCTnS4S232ktF0/u9t4ReKBnkmift3Yb0GfYLPKimZAU9hAG3gLQLRbOSNeTYNYCqUTag8f5aY+/xl5NYFmzsUVBm5y1SrwyN3A/tVtU/Qg6kw+ZsH5buGJUSTE3RCIqNQJd+UD9vWaA+bL6FlNBR8o/Uo5EF/i6zK18R5tNy2NXplPKzad4Gjkj2ah4zk7JbBRcGcbyRqopabr58w8CoLPPd0z6jX8orVQ1U2lPqStlNN3N5rUXs6tvOSReyIDz5mAqdsAh31gF4f55vvhzvXuQLvw+nI+6/xAY0mIsVCgDjI1/9ek5R9W4pHOCdq8eIGnd2kzUtHP6QNGm/+xng4FBwWNfEX5dxpmqm/fh+Hj6q6ZcF8dOFS9AXHgB/CLFLZHVV9gDdQAAU9C2orJk5vDbuTzvHlaw18odPiWeIDlO+8OLquWQFItVA75klsfKWmQ5V95kWyS8+YCNNBwucAIdWgE6bOInGnOhNt8ZjE1IAGjGUJxTeV/vDphE8KB6YM1dXYifL+Y8BKxTTHcFLSC2rmprVTMks/PDjfucl3V5+HusiHaf1iyrH5BuUHZP5QmEQjGfWiyratux0tuUJA7MlPY+vb8JoOQAkgN6JJ0PpG1h3qNIfk/1zuHnN6b8cSBDDZFD8+aDanyGzdI9w3wEn/vXTK/LbIG6Y8UM9VP/xX2aPo3584cSx6019BykjMJaqkS4ZA095vF/nfDOAxe0su3AZLdIZI58D6RivrS5zAKBMJhjMs2Nyqp2D+iLVOuHNjwxXpt4W+8s56ZopfmexLX86S1I+kWqkBJddrKfnJaAssxrE6kMdqXa7nGhNmmWdfC0BN3LVG0w9eK5blcHWDeWIYo7oYcxiVnha7s5CrndLnsRhpQoTK3rJT9gOJbuFv+nry3Kt4XXXBRzAx0DhLaDXifZIq92N0fTVLQP7MBk7uxGDZ5WDvnTkjDbXAe2M8QZVvk5mk10vlmwJq9HRTPLHWjyptDt0svtViqi055h1ml/tJHlN0km+UR4lMlko661mkk9i1HBzZ2ixaaiM8OrLCJCJXHEm9ZRH0Iq1OaEKg8MLvuWVM7SzZaqRhxMOWTvVyyWiZYe6I7twDjJAh3p78mXFjis1RjF1cew7A7p6pg2N6SKJfIdtEPYk6Zs9GRnmF+madgW8j0jj0DuN/upEKXVMno2NeaJ+HO6fN2TSpKgNCt9RSV6chY9U/ff50kwLMcRgycfhZnSczFiu0vFGKets15ik7kfzy9GhlKBtnCNoNWt9gSWqyuVh0RoFP1zBzhxn3QsN3W4SPWhd/oPTqsVzbknMnhpu/aTAc6EFMD3XwEgTjhNBg3mlmoCbO4fwidp8Rgo5jdM2T3Hr8NMR+AJlPSvyt80IhAh0HdErkjmhl7cedNHge30c2hx6ehDC8+cDy5brcZNJWUom+WE547Nl82/BXCC6bJAskXouGZjJ4ATcrpJceBLxgs882EG8VbHpsmEdmhWuL6pmGQFDLyj+aIiUIjvD998EEgSQPTljezNKzBxL1U7SvMafRTd/yG8DqPVudYb7JS+tOntrOZCAw9dmDEIN7Xas46V4u17SzEKiosOpXu0A+8XxM2MT5ut+QtwPGysiuOwER9cNpfjWCwvyNBSHRURXzSe2DFppbvQH+L5aZ29IXe2yMmJFQ5YfpwP3Zx84cIR/W+1zqx9hU559yukiuMZHb9RjNWqLynzV9jn//Ic8w54BdozKMg/2Mv7v4HQvaplTm+tKIe7dVy1C1/zVb93a6eTeFj6eRcC+MWoG3h/TfmWCc3+dadUG27iuoiLbWGiRzSy60FQrqUgLGIhKRcdTHbyiGPtHJ4Mrnfna1n9+NKKfSvEkYQfWjqN43N+ae8KS5m4woBLp1Wt5ey8/HvMkdFX8W5HE1gJXIvH+70QYPLbB9/TCjo9+ePJG+7Z8pm6NrXMyoZr+BMKnxelG8xJrY7uo5BWwgo08mKmA3vmo59PO6iiEEzRq+rmsWNjoBdMxBGzBaIY4y+UVvnbGisL5wMkhAmaw0nXhtCTCzuDcPQUTIJEdeHCEgd803gF2t5ZM51EQFECP4/ugyPWoy2erH1X7FLM0oDa2TuTV39KO4NxlNUpnSpukCyWws+EWK6uMAddOVjjrYQSqQqk+lc6Uy4ev5pceDmCQ11H4YHT8YC/EhF2z132gtJDctZBZD/73bG+z31pVHchhzs4wvb5NjXCO9rlPRivZwoZa2AFUWZ7Qr2IOchURE7GlZMvardPaHBAlV6ZyRW5a1KUgtN18KZ3Vu+cAB8DRxufo3rh3xGLmXi0rBMeRIjyOT6XOVm6XwT423vjh3jsj1NLpZnlt8ZRJLLOeYn74tZuwYhOS7V+dy58ieGwStJ6CQfFTrVlrJaDNIxOihdC7MSwC12pEHVk8UWkk1TLyUr+cxJzdhHn5I+nIlwYuLW57mA5A+KHNGTDRYxtGeqXxoc65v3HvTTVQ5F1ROrwwyh5m47ZQuEDb5UgUzUeZrUmVGowFg5jFxDj0B/4vYJebrETHmnwI128Up0WxP3DoopS0ld8iceBu60ItGAfo0aSnJZH1EZqO5qODKLc1pw8Vb+pSEP8Tm62Ya0OjHxoQFVU9OtwZ97VQEKpRs4zRABij3DucyrFHVqAygtXJIhj5Z/GTPQRbIckELwU26pNMSgz2J+FyKHpxET7OqY9g2iiioMjYpCzcmkz6kH5YvNgd56vQo7a50NUherzU9T3KIFwmLEE8pRe1ubIsJce/R7JvTg6l7q9liVJW3VA600b8TbFzXyS2Jn3rtO59qZgFOC+XO1VsdJd2DZivmi8Ppubl2+50YPuwHJYxj5CtsSEWJ4Oubb/XY6rq2e5ZGhWCtRSvOpvFia5DNU8dx6I2xeJGzEaz+jgf1JA27u9tXQ7IAI7XrLZlqAS+7oCj5+mbq49ZIOh88qDSiJBx2UkAJIOavOz4bTdKo1sD6xwcBQ4H6KVTRYEx90MOnU/+8iXmkb7zJyTBNfYWc/KouQY5CPyMd8TnceB34AcVIT29J3tBy/9kjdV/MOFasH2KoG8Fw+ED4VJdCbWqQgCDZRrVEptaqxb21+d86gKkKyrp3V+Et8WlKftJZXnfvyA7agOGdZ7AMS5Np/I0tl8E3DRWUPxqNn4axpafQrHXQ8VSSYDP1KwGzSm86uZyx/NuBwTMZwqijuA5Kz5N0FDL8i3wbtvX8/hdNALiQ+LkLFYQ0TfvjBUpEOjIN9AdKsT3o29kUJcLQFhKmwK6GvM/kaib724PWwGiLFRKVILEWltV3qdKMqI/zgtKCrs7HXqK06rzaZAprrPZ/zzh5xriwylcV9ZIAlv1E2sQgeJVbcqB6PgLFT2j3w9jzIfh8Gx1QfbWEW5ehQKI1d2uzXvHJ6L9kIkkCLu8jVBx8G8h57Lx63WO44m7FFR2gd8tiqvYwoo63KoPvw+hnzbQyNJSWU/HbKuGq/hwC+RMt3lrtfmEY6IIWbS2ITfNIRt3bcVLXk6U9lDBafrYwUyF0/TF1KCqo3b1JUoxmgQ32jl57seBmeS+SOCXMfdGnypucyRgw5hPgFq9pzVEECSpqwgLZ3evB8"}, b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)), pack=x=>btoa(String.fromCharCode(...new Uint8Array(x))), utf=new TextEncoder(), read=new TextDecoder();
 const gate=document.getElementById('gate'), root=document.getElementById('board'), form=document.getElementById('unlock'), status=document.getElementById('unlock-status');
-const storeKey='future-xpeng-notes-v1';
+const storeKey='future-xpeng-notes-v1', deviceDB='future-xpeng-unlock-v1';
 let key, authorized=false, noteQueue=Promise.resolve();
 for(const x of ['error'])root.addEventListener(x,event=>{if(event.target.tagName==='IMG'){event.target.hidden=true}},true);
-form.addEventListener('submit',async e=>{
- e.preventDefault(); const submit=form.querySelector('button'); submit.disabled=true; status.textContent='Opening…';
- try{
-  const material=await crypto.subtle.importKey('raw',utf.encode(form.elements.code.value.trim()),'PBKDF2',false,['deriveKey']);
-  key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(blob.s),iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-  const html=read.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.i)},key,b64(blob.d)));
+function deviceKey(mode, op){
+ return new Promise((resolve,reject)=>{
+  const opening=indexedDB.open(deviceDB,1);
+  opening.onupgradeneeded=()=>opening.result.createObjectStore('keys');
+  opening.onerror=()=>reject(opening.error);
+  opening.onblocked=()=>reject(new Error('Browser storage is busy'));
+  opening.onsuccess=()=>{
+   const db=opening.result, tx=db.transaction('keys',mode), request=op(tx.objectStore('keys'));
+   tx.oncomplete=()=>{db.close();resolve(request.result)};
+   tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||new Error('Browser storage is unavailable'))};
+  };
+ });
+}
+const readDevice=()=>deviceKey('readonly',s=>s.get(blob.s));
+const saveDevice=k=>deviceKey('readwrite',s=>s.put(k,blob.s));
+const forgetDevice=()=>deviceKey('readwrite',s=>s.delete(blob.s));
+const openContent=async k=>read.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.i)},k,b64(blob.d)));
+async function showBoard(active,html){
+ key=active;
   authorized=true;root.innerHTML=html;root.hidden=false;gate.hidden=true;form.reset();status.textContent='';
   for(const l of root.querySelectorAll('a[href^="https:"]')){l.target='_blank';l.rel='noopener noreferrer'}
   await setupNotes();
   document.getElementById('copy-brief').onclick=async()=>{const n=document.getElementById('brief-status'), lines=[...document.querySelectorAll('#brief-copy h3, #brief-copy li')].map(el=>(el.tagName==='LI'?'• ':'\n')+el.innerText), value=('XPENG PITCH | EARLY WORKING BRIEF\n'+lines.join('\n')).trim();try{await navigator.clipboard.writeText(value);n.textContent='Brief copied.';}catch{const box=document.createElement('textarea');box.value=value;box.readOnly=true;box.setAttribute('aria-label','Copyable working brief');n.after(box);box.focus();box.select();n.textContent='Select and copy the brief below.';}};
   if(location.hash){document.getElementById(location.hash.slice(1))?.scrollIntoView()}else{window.scrollTo(0,0)}
- }catch(err){key=undefined; authorized=false; status.textContent=window.isSecureContext?'That access code didn’t work. Try pasting it again.':'Open this page over HTTPS to unlock.';form.elements.code.select()}
- finally{submit.disabled=false}
+}
+const submit=form.querySelector('button');
+let openingBoard=false, hasSavedUnlock=false;
+form.addEventListener('submit',async e=>{
+ e.preventDefault(); if(openingBoard||authorized)return;
+ openingBoard=true; submit.disabled=true; status.textContent='Opening…';
+ try{
+  const material=await crypto.subtle.importKey('raw',utf.encode(form.elements.code.value.trim()),'PBKDF2',false,['deriveKey']);
+  const active=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(blob.s),iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const html=await openContent(active);
+  let saveFailed=false;
+  if(form.elements.remember.checked){
+   try{await saveDevice(active);hasSavedUnlock=true;}catch{saveFailed=true;}
+  }
+  await showBoard(active,html);
+  if(saveFailed){const n=document.createElement('p');n.className='micro';n.setAttribute('role','status');n.textContent='This browser couldn’t remember the unlock.';root.prepend(n);}
+ }catch(err){key=undefined; authorized=false;root.hidden=true;gate.hidden=false; status.textContent=window.isSecureContext?'That access code didn’t work. Try pasting it again.':'Open this page over HTTPS to unlock.';form.elements.code.select()}
+ finally{openingBoard=false;submit.disabled=false}
 });
+async function resumeBoard(){
+ if(!window.isSecureContext || !('indexedDB' in window))return;
+ openingBoard=true;submit.disabled=true;
+ try{
+  const saved=await readDevice();
+  if(saved){hasSavedUnlock=true;await showBoard(saved,await openContent(saved));}
+ }catch{
+  if(hasSavedUnlock){try{await forgetDevice();hasSavedUnlock=false;}catch{}}
+  key=undefined;authorized=false;root.hidden=true;gate.hidden=false;
+ }finally{openingBoard=false;submit.disabled=false}
+}
 async function setupNotes(){
  const fields=[...root.querySelectorAll('[data-note]')], ns=document.getElementById('note-status'), snapshot=()=>Object.fromEntries(fields.map(t=>[t.dataset.note,t.value]));
  try{const raw=localStorage.getItem(storeKey);if(raw){const v=JSON.parse(raw), notes=JSON.parse(read.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(v.i)},key,b64(v.d))));for(const t of fields)t.value=notes[t.dataset.note]||'';}}catch{ns.textContent='Previous notes are unavailable.'}
  function save(){if(!authorized)return;const current=snapshot(), activeKey=key;noteQueue=noteQueue.then(async()=>{try{const iv=crypto.getRandomValues(new Uint8Array(12));const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},activeKey,utf.encode(JSON.stringify(current)));localStorage.setItem(storeKey,JSON.stringify({i:pack(iv),d:pack(encrypted)}));ns.textContent='Saved on this device.';}catch{ns.textContent='Could not save here. Copy your notes before closing.';} });return noteQueue;}
  for(const t of fields){t.maxLength=10000;t.addEventListener('input',save)}
  document.getElementById('copy').onclick=async()=>{const out=Object.entries(snapshot()).filter(([,v])=>v.trim()).map(([t,v])=>t+': '+v).join('\n\n');if(!out){ns.textContent='No notes to copy yet.';return}try{await navigator.clipboard.writeText(out);ns.textContent='Copied.'}catch{const t=document.createElement('textarea');t.value=out;t.setAttribute('aria-label','Copyable notes');ns.after(t);t.focus();t.select();ns.textContent='Select and copy the notes below.'}};
- document.getElementById('lock').onclick=async()=>{await noteQueue;key=undefined;authorized=false;root.hidden=true;root.replaceChildren();gate.hidden=false;location.hash='';scrollTo(0,0);form.elements.code.focus()};
+ const lock=document.getElementById('lock');
+ lock.onclick=async()=>{
+  lock.disabled=true;
+  if(hasSavedUnlock){
+   try{await forgetDevice();hasSavedUnlock=false;}catch{lock.disabled=false;ns.textContent='Could not forget this browser. Clear its site data to remove the saved unlock.';return;}
+  }
+  authorized=false;await noteQueue;key=undefined;root.hidden=true;root.replaceChildren();gate.hidden=false;location.hash='';scrollTo(0,0);form.elements.code.focus();
+ };
 }
+void resumeBoard();
 </script></body></html>
 
